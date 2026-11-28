@@ -7,7 +7,7 @@
 <!ENTITY pluginURL   "https://raw.githubusercontent.com/&github;/main/trove.plg">
 <!ENTITY packageFile "trove-&version;-x86_64-1.txz">
 <!ENTITY packageURL  "https://github.com/&github;/releases/download/v&version;/&packageFile;">
-<!ENTITY packageSHA  "c7c0631dc84e448ff0c278105be770141c845df3eb6ffa41fbb0147608e67852">
+<!ENTITY packageSHA  "8052d34781e5430aa047837982150747607fa0b4b80a018fae94a2cadd8e08d1">
 <!ENTITY pluginLOC   "/boot/config/plugins/&name;">
 <!ENTITY emhttpLOC   "/usr/local/emhttp/plugins/&name;">
 ]>
@@ -25,13 +25,6 @@
 
 <CHANGES>
 ### 2026.12.47
-- The container-member Menu value must be the container FILE name, not
-  its title: our member pointed at "Trove" while the container file is
-  trove-nav.page, so the member belonged to no container and never
-  rendered. Point it at "trove-nav" — the Trove card now appears under
-  the Trove section on the Tools page.
-
-### 2026.12.46
 - Development preview: shares-first file browsing, optional dual-pane,
   storage-safety checks (namespace mixing refused), background jobs with
   staging → verify → atomic commit, task center, zh-CN/en UI.
