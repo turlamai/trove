@@ -2,7 +2,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name        "trove">
 <!ENTITY author      "turlamai">
-<!ENTITY version     "2026.12.44">
+<!ENTITY version     "2026.12.45">
 <!ENTITY github      "turlamai/trove">
 <!ENTITY pluginURL   "https://raw.githubusercontent.com/&github;/main/trove.plg">
 <!ENTITY packageFile "trove-&version;-x86_64-1.txz">
@@ -24,6 +24,15 @@
         support="https://github.com/&github;/issues">
 
 <CHANGES>
+### 2026.12.45
+- Move the file-manager entry card to Tools, done the way the native
+  About group actually works: a header-only menu container
+  (Menu="Tools:50" Type="menu") renders the Trove section, and its
+  content member (Menu="Trove", no Type — the EULA pattern) renders as
+  a clickable card inside it. The earlier attempt failed because the
+  member itself carried Type="menu" — a container in a container.
+  Settings keeps only the Trove Settings card.
+
 ### 2026.12.44
 - Development preview: shares-first file browsing, optional dual-pane,
   storage-safety checks (namespace mixing refused), background jobs with
