@@ -7,12 +7,12 @@
 <!ENTITY pluginURL   "https://raw.githubusercontent.com/&github;/main/trove.plg">
 <!ENTITY packageFile "trove-&version;-x86_64-1.txz">
 <!ENTITY packageURL  "https://github.com/&github;/releases/download/v&version;/&packageFile;">
-<!ENTITY packageSHA  "8052d34781e5430aa047837982150747607fa0b4b80a018fae94a2cadd8e08d1">
+<!ENTITY packageSHA  "0c0bf28806f96875e1f5120333974a55b605d6ee04a68e1f4a411b6f5fd971b1">
 <!ENTITY pluginLOC   "/boot/config/plugins/&name;">
 <!ENTITY emhttpLOC   "/usr/local/emhttp/plugins/&name;">
 ]>
 
-<PLUGIN name="Trove"
+<PLUGIN name="&name;"
         author="&author;"
         version="&version;"
         launch="Tools/trove"
@@ -25,12 +25,6 @@
 
 <CHANGES>
 ### 2026.12.48
-- The Installed Plugins page shows the PLUGIN tag's name attribute
-  verbatim; ours expanded to lowercase "trove" unlike every other
-  plugin. Use the display name "Trove" (the lowercase entity stays for
-  file paths).
-
-### 2026.12.47
 - Development preview: shares-first file browsing, optional dual-pane,
   storage-safety checks (namespace mixing refused), background jobs with
   staging → verify → atomic commit, task center, zh-CN/en UI.
