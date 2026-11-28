@@ -12,10 +12,10 @@
 <!ENTITY emhttpLOC   "/usr/local/emhttp/plugins/&name;">
 ]>
 
-<PLUGIN name="&name;"
+<PLUGIN name="Trove"
         author="&author;"
         version="&version;"
-        launch="Tools/trove"
+        launch="Settings/trove"
         pluginURL="&pluginURL;"
         icon="folder-open"
         min="7.0.0"
@@ -25,6 +25,31 @@
 
 <CHANGES>
 ### __TROVE_VERSION__
+- Fix: the Tools listing finally renders the Trove entry card — the
+  container/member pair must key membership by the container's FILE
+  name (trove-nav.page → members with Menu="trove-nav"), the pattern
+  the native About group uses.
+- Settings → User Utilities keeps the previous Trove card placement
+  history; Settings itself only lists Trove Settings.
+### 2026.12.46
+- Move the file-manager entry card to Tools proper (container +
+  member split, Diagnostics-style).
+### 2026.12.45
+- EULA-pattern attempt for the Tools entry (container + member).
+### 2026.12.44
+- Point the Dashboard tile and launch link at the actual page URLs:
+  container members take their section's path prefix (/Settings/trove,
+  /Settings/trove-settings).
+### 2026.12.43
+- Settle the entry placement in Settings → User Utilities after the
+  Tools section proved to render no third-party cards.
+### 2026.12.42
+- Container pages are header-only; a commented body leaked its text
+  into the Tools listing.
+### 2026.12.41
+- Fresh container file name to dodge emhttpd's stale menu index.
+### 2026.12.40
+- Restore the container card removed in .39.
 - Development preview: shares-first file browsing, optional dual-pane,
   storage-safety checks (namespace mixing refused), background jobs with
   staging → verify → atomic commit, task center, zh-CN/en UI.
