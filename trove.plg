@@ -2,7 +2,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name        "trove">
 <!ENTITY author      "turlamai">
-<!ENTITY version     "2026.12.47">
+<!ENTITY version     "2026.12.48">
 <!ENTITY github      "turlamai/trove">
 <!ENTITY pluginURL   "https://raw.githubusercontent.com/&github;/main/trove.plg">
 <!ENTITY packageFile "trove-&version;-x86_64-1.txz">
@@ -12,7 +12,7 @@
 <!ENTITY emhttpLOC   "/usr/local/emhttp/plugins/&name;">
 ]>
 
-<PLUGIN name="&name;"
+<PLUGIN name="Trove"
         author="&author;"
         version="&version;"
         launch="Tools/trove"
@@ -24,6 +24,12 @@
         support="https://github.com/&github;/issues">
 
 <CHANGES>
+### 2026.12.48
+- The Installed Plugins page shows the PLUGIN tag's name attribute
+  verbatim; ours expanded to lowercase "trove" unlike every other
+  plugin. Use the display name "Trove" (the lowercase entity stays for
+  file paths).
+
 ### 2026.12.47
 - Development preview: shares-first file browsing, optional dual-pane,
   storage-safety checks (namespace mixing refused), background jobs with
