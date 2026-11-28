@@ -25,6 +25,10 @@
 
 <CHANGES>
 ### __TROVE_VERSION__
+- Full-clean uninstall script: removing the plugin now also deletes
+  its settings file, the trove-data job share (data + share config)
+  and every .trove-trash folder, leaving the system as if Trove never
+  existed (explicitly requested for final removal).
 - Fix: the Tools listing finally renders the Trove entry card — the
   container/member pair must key membership by the container's FILE
   name (trove-nav.page → members with Menu="trove-nav"), the pattern
@@ -115,14 +119,20 @@ exit 0
 -->
 <FILE Run="/bin/bash" Method="remove">
 <INLINE>
+# Full-clean uninstall: stop the daemon, remove the package, and delete
+# every artifact Trove ever created - settings, job data share, share
+# config, and trash folders - so the system looks as if it never
+# existed. (Requested by the user for final removal.)
 pkill -TERM -x troved 2>/dev/null
 sleep 1
-removepkg trove-&version;-x86_64-1 2>/dev/null || true
-rm -f &pluginLOC;/trove-*.txz
+removepkg trove 2>/dev/null || removepkg trove-&version;-x86_64-1 2>/dev/null || true
 rm -rf /run/trove
+rm -rf &pluginLOC;
+rm -rf /mnt/user/trove-data
+rm -f /boot/config/shares/trove-data.cfg
+rm -rf /mnt/user/appdata/.trove-trash
 echo ""
-echo " Trove removed. Settings kept in &pluginLOC;/trove.cfg;"
-echo " delete that file and your job data directory manually if desired."
+echo " Trove fully removed: plugin, settings, job data, share and trash."
 echo ""
 exit 0
 </INLINE>
